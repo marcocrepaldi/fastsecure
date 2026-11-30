@@ -6,6 +6,7 @@
 //   title: Título da matéria (até ~65 caracteres)
 //   description: Resumo para o Google e para o card (até ~155 caracteres)
 //   coverAlt: Descrição acessível da foto de capa (opcional)
+//   coverFit: contain          ← opcional: exibe a capa inteira, útil para artes com texto
 //   date: 2026-11-26            ← data de publicação (fuso de São Paulo)
 //   updated: 2026-12-02         ← opcional: data da última revisão
 //   category: veiculos          ← uma das categorias do catálogo (src/lib/products/index.ts)
@@ -40,7 +41,7 @@ export type PostMeta = {
   products: string[];
   tags: string[];
   readingMinutes: number;
-  cover: { src: string; alt: string } | undefined;
+  cover: { src: string; alt: string; fit?: 'contain' } | undefined;
 };
 
 export type Post = PostMeta & { html: string; headings: Heading[]; faq: Faq[] };
@@ -287,7 +288,9 @@ function loadPost(file: string): Post {
     products,
     tags: list('tags'),
     readingMinutes: Math.max(1, Math.round(rendered.words / 200)),
-    cover: coverSrc ? { src: coverSrc, alt: str('coverAlt', false) ?? '' } : undefined,
+    cover: coverSrc
+      ? { src: coverSrc, alt: str('coverAlt', false) ?? '', fit: str('coverFit', false) === 'contain' ? 'contain' : undefined }
+      : undefined,
     html: rendered.html,
     headings: rendered.headings,
     faq: rendered.faq,

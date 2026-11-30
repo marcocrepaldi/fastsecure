@@ -19,6 +19,11 @@ export function PostMetaLine({ p, dark = false }: { p: PostMeta; dark?: boolean 
 
 export function PostCard({ p, i = 0, featured = false }: { p: PostMeta; i?: number; featured?: boolean }) {
   const cat = getCategory(p.category);
+  const showFullCover = p.cover?.fit === 'contain';
+  const coverBackground = showFullCover ? 'bg-ink-50' : p.cover ? 'bg-ink-900' : 'mesh grain';
+  const coverLayout = featured
+    ? showFullCover ? 'aspect-[4/5] max-h-[26rem] lg:aspect-auto lg:min-h-[26rem] lg:w-1/2' : 'min-h-56 lg:min-h-full lg:w-1/2 lg:p-10'
+    : showFullCover ? 'min-h-60' : 'min-h-40';
   return (
     <Link
       href={`/blog/${p.slug}`}
@@ -29,9 +34,7 @@ export function PostCard({ p, i = 0, featured = false }: { p: PostMeta; i?: numb
       }`}
     >
       <div
-        className={`relative flex shrink-0 items-end overflow-hidden p-6 text-white ${p.cover ? 'bg-ink-900' : 'mesh grain'} ${
-          featured ? 'min-h-56 lg:min-h-full lg:w-1/2 lg:p-10' : 'min-h-40'
-        }`}
+        className={`relative flex shrink-0 items-end overflow-hidden p-6 text-white ${coverBackground} ${coverLayout}`}
       >
         {p.cover ? (
           <>
@@ -40,21 +43,26 @@ export function PostCard({ p, i = 0, featured = false }: { p: PostMeta; i?: numb
               alt={p.cover.alt}
               fill
               priority={featured}
-              className="object-cover"
+              className={showFullCover ? 'object-contain' : 'object-cover'}
               sizes={
                 featured
                   ? '(min-width: 1024px) 50vw, 100vw'
                   : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'
               }
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" aria-hidden="true" />
+            {!showFullCover && (
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" aria-hidden="true" />
+            )}
           </>
         ) : (
           <div className="grid-lines absolute inset-0" aria-hidden="true" />
         )}
-        <span className="chip relative z-10 bg-white/10 text-white ring-1 ring-white/15">{cat.name}</span>
+        {!showFullCover && (
+          <span className="chip relative z-10 bg-white/10 text-white ring-1 ring-white/15">{cat.name}</span>
+        )}
       </div>
       <div className={`flex flex-1 flex-col p-6 ${featured ? 'lg:p-10' : ''}`}>
+        {showFullCover && <span className="chip mb-3 self-start bg-ink-50 text-ink-600">{cat.name}</span>}
         <PostMetaLine p={p} />
         <h3 className={`display mt-3 text-ink-900 ${featured ? 'text-3xl lg:text-4xl' : 'text-xl'}`}>{p.title}</h3>
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-500">{p.description}</p>

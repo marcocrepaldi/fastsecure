@@ -18,6 +18,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     eyebrow: p ? `Blog · ${getCategory(p.category).name}` : 'Blog Fast Secure',
     title: p?.title ?? 'Seguro explicado sem letra miúda.',
     footer: 'fastsecure.com.br/blog',
-    backgroundSrc: p?.cover ? await publicImageDataUrl(p.cover.src) : undefined,
+    backgroundSrc: p?.cover && p.cover.fit !== 'contain' ? await publicImageDataUrl(p.cover.src) : undefined,
   });
 }
