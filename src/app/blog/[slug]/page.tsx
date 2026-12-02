@@ -51,6 +51,17 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
   const linked = postProducts(post);
   const main = linked[0];
   const isConsortium = main?.slug.startsWith('consorcio');
+  const hasCommercialNotice = Boolean(main?.commercialNotice);
+  const quoteHeading = isConsortium
+    ? 'Compare opções de consórcio'
+    : hasCommercialNotice
+      ? 'Consulte as opções para o seu perfil'
+      : main ? `Compare ${main.name} nas principais seguradoras` : 'Compare as principais seguradoras';
+  const sidebarQuoteCopy = isConsortium
+    ? 'Comparamos as condições das administradoras e respondemos pelo WhatsApp.'
+    : hasCommercialNotice
+      ? 'Nossa equipe explica as condições e atende pelo WhatsApp.'
+      : 'Comparamos as principais seguradoras e respondemos pelo WhatsApp.';
   const heroBackdrop = articleHeroImages[post.slug] ?? main?.hero.image;
   const heroImage = heroBackdrop === post.cover?.src ? undefined : heroBackdrop;
   const showFullCover = post.cover?.fit === 'contain';
@@ -140,11 +151,7 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
             )}
             <div className="rounded-3xl bg-ink-900 p-6 text-white">
               <p className="font-bold">{isConsortium ? 'Quer comparar consórcios?' : main ? `Quer cotar ${main.name}?` : 'Quer uma cotação?'}</p>
-              <p className="mt-2 text-sm text-white/60">
-                {isConsortium
-                  ? 'Comparamos as condições das administradoras e respondemos pelo WhatsApp.'
-                  : 'Comparamos as principais seguradoras e respondemos pelo WhatsApp.'}
-              </p>
+              <p className="mt-2 text-sm text-white/60">{sidebarQuoteCopy}</p>
               <a href="#cotacao" className="btn btn-volt mt-5 w-full">
                 Cotar agora <ArrowRight className="size-4" aria-hidden="true" />
               </a>
@@ -157,9 +164,7 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <p className="eyebrow text-volt-500">Fale com a Fast Secure</p>
-            <h2 className="display mt-3 text-3xl sm:text-4xl">
-              {isConsortium ? 'Compare opções de consórcio' : main ? `Compare ${main.name} nas principais seguradoras` : 'Compare as principais seguradoras'}
-            </h2>
+            <h2 className="display mt-3 text-3xl sm:text-4xl">{quoteHeading}</h2>
             <p className="mt-4 text-white/65">
               Cotação sem custo e sem compromisso. Um especialista explica as diferenças em linguagem simples.
             </p>
@@ -185,7 +190,7 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
       {linked.length > 0 && (
         <section className="py-16 lg:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <SectionHeading eyebrow="Produtos citados" title={isConsortium ? 'Conheça as modalidades' : 'Conheça as coberturas'} />
+            <SectionHeading eyebrow="Produtos citados" title={isConsortium || hasCommercialNotice ? 'Conheça as modalidades' : 'Conheça as coberturas'} />
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {linked.map((p, i) => (
                 <ProductCard key={p.slug} p={p} i={i} />

@@ -27,7 +27,9 @@ export type Product = {
     description: string;
     requestText?: string;
     nextStepText?: string;
+    steps?: Item[];
   };
+  commercialNotice?: { title: string; statements: string[] };
   comparisonGuide?: { title: string; items: Item[]; article: { href: string; label: string } };
   openingSection?: { eyebrow: string; title: string };
   /** O que acontece sem a proteção ou o que comparar (3 itens). */

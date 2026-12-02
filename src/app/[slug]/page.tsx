@@ -59,12 +59,12 @@ export default async function ProductPage(props: PageProps<'/[slug]'>) {
   const opening = p.openingSection;
   const guide = p.comparisonGuide;
   const isAutoQuote = p.slug === 'seguro-auto';
-  const flow = p.audience === 'pj'
+  const flow = comparison?.steps ?? (p.audience === 'pj'
     ? steps.pj(comparison)
     : steps.pf(
         comparison?.description,
         isAutoQuote ? 'Informe os dados do carro, de quem mais dirige e seu contato.' : comparison?.requestText,
-      );
+      ));
   const highlights = [
     'Cotação sem custo',
     comparison?.label ?? `${SITE.stats.insurers}+ seguradoras`,
@@ -149,6 +149,20 @@ export default async function ProductPage(props: PageProps<'/[slug]'>) {
           </div>
         </div>
       </section>
+
+      {p.commercialNotice && (
+        <section aria-labelledby="condicoes-da-modalidade" className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+          <div className="flex items-start gap-4 rounded-3xl border border-brand-100 bg-brand-50 p-5 sm:p-6">
+            <ShieldCheck className="mt-0.5 size-6 shrink-0 text-brand-700" aria-hidden="true" />
+            <div>
+              <h2 id="condicoes-da-modalidade" className="font-bold text-ink-900">{p.commercialNotice.title}</h2>
+              {p.commercialNotice.statements.map((statement) => (
+                <p key={statement} className="mt-2 text-sm leading-relaxed text-ink-700">{statement}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* PONTOS DE ATENÇÃO */}
       <section className="py-20 lg:py-28">
