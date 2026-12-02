@@ -51,7 +51,8 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
   const linked = postProducts(post);
   const main = linked[0];
   const isConsortium = main?.slug.startsWith('consorcio');
-  const heroImage = articleHeroImages[post.slug] ?? main?.hero.image;
+  const heroBackdrop = articleHeroImages[post.slug] ?? main?.hero.image;
+  const heroImage = heroBackdrop === post.cover?.src ? undefined : heroBackdrop;
   const showFullCover = post.cover?.fit === 'contain';
   const related = relatedPosts(post);
   const toc = post.headings.filter((h) => h.level === 2);
@@ -111,7 +112,7 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
               alt={post.cover.alt}
               fill
               priority
-              className={showFullCover ? 'object-contain' : 'object-cover'}
+              className={showFullCover ? 'object-contain' : post.cover.src.startsWith('/images/products/') ? 'object-cover object-right' : 'object-cover'}
               sizes={showFullCover ? '(min-width: 640px) 34rem, calc(100vw - 2rem)' : '(min-width: 1024px) 72rem, 100vw'}
             />
           </figure>

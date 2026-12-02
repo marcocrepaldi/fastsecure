@@ -43,7 +43,7 @@ export function PostCard({ p, i = 0, featured = false }: { p: PostMeta; i?: numb
               alt={p.cover.alt}
               fill
               priority={featured}
-              className={showFullCover ? 'object-contain' : 'object-cover'}
+              className={showFullCover ? 'object-contain' : p.cover.src.startsWith('/images/products/') ? 'object-cover object-right' : 'object-cover'}
               sizes={
                 featured
                   ? '(min-width: 1024px) 50vw, 100vw'

@@ -5,6 +5,7 @@
 //   ---
 //   title: Título da matéria (até ~65 caracteres)
 //   description: Resumo para o Google e para o card (até ~155 caracteres)
+//   cover: product             ← opcional: usa a foto do 1º produto se a matéria não tiver capa própria
 //   coverAlt: Descrição acessível da foto de capa (opcional)
 //   coverFit: contain          ← opcional: exibe a capa inteira, útil para artes com texto
 //   date: 2026-11-26            ← data de publicação (fuso de São Paulo)
@@ -277,7 +278,7 @@ function loadPost(file: string): Post {
   }
 
   const rendered = renderMarkdown(body);
-  const coverSrc = coverImage(slug);
+  const coverSrc = coverImage(slug) ?? (str('cover', false) === 'product' ? getProduct(products[0])?.hero.image : undefined);
   return {
     slug,
     title: str('title')!,
